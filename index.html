@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#17385e" />
+  <meta name="description" content="Convite de aniversário do Noah" />
+  <title>Convite do Noah</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { width: 100%; min-height: 100%; margin: 0; background: #07111f; }
+    body {
+      display: grid;
+      place-items: center;
+      min-height: 100svh;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+    }
+    .convite {
+      position: relative;
+      width: min(100vw, calc(100svh * 9 / 16));
+      height: min(100svh, calc(100vw * 16 / 9));
+      aspect-ratio: 9 / 16;
+      overflow: hidden;
+      background: #000;
+      box-shadow: 0 0 40px rgba(0, 0, 0, .45);
+    }
+    .midia {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    #video { display: none; background: #000; }
+    #capa { z-index: 2; }
+    .area-abrir {
+      position: absolute;
+      z-index: 4;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 70%;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .atalho {
+      position: absolute;
+      z-index: 5;
+      bottom: 0;
+      height: 30%;
+      text-indent: -9999px;
+      overflow: hidden;
+      background: transparent;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .atalho:focus-visible,
+    .area-abrir:focus-visible,
+    .voltar:focus-visible {
+      outline: 4px solid #fff;
+      outline-offset: -4px;
+    }
+    .confirmar { left: 7%; width: 27%; }
+    .local { left: 36.5%; width: 27%; }
+    .presente { right: 7%; width: 27%; }
+    .voltar {
+      display: none;
+      position: absolute;
+      z-index: 8;
+      top: max(12px, env(safe-area-inset-top));
+      right: max(12px, env(safe-area-inset-right));
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(255,255,255,.65);
+      border-radius: 999px;
+      background: rgba(0,0,0,.45);
+      color: #fff;
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+      backdrop-filter: blur(5px);
+    }
+    .carregando {
+      display: none;
+      position: absolute;
+      z-index: 9;
+      inset: 0;
+      place-items: center;
+      background: rgba(0,0,0,.32);
+      color: #fff;
+      font-size: 15px;
+      letter-spacing: .03em;
+    }
+  </style>
+</head>
+<body>
+  <main class="convite" aria-label="Convite interativo do Noah">
+    <video id="video" class="midia" playsinline preload="auto">
+      <source src="convite-noah.mp4" type="video/mp4" />
+      Seu navegador não consegue reproduzir este vídeo.
+    </video>
+
+    <img id="capa" class="midia" src="capa-convite.png" alt="Convite do Noah com opções para confirmar presença, abrir o local da festa e ver sugestões de presente" />
+
+    <button id="abrir" class="area-abrir" type="button" aria-label="Abrir e reproduzir o convite"></button>
+
+    <a class="atalho confirmar" href="https://api.whatsapp.com/send/?phone=5535998375474&amp;text=Ol%C3%A1%2C+quero+confirmar+minha+presen%C3%A7a+na+festa%21+&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer" aria-label="Confirmar presença pelo WhatsApp">Confirmar presença</a>
+
+    <a class="atalho local" href="https://www.google.com/maps/search/Fazenda%20Recanto%20das%20Pedras/@-21.75417998,-45.25124968,17z?hl=pt-BR" target="_blank" rel="noopener noreferrer" aria-label="Abrir o local da festa no Google Maps">Local da festa</a>
+
+    <a class="atalho presente" href="https://happyconvitesdig.my.canva.site/dahpty5wqnyv" target="_blank" rel="noopener noreferrer" aria-label="Abrir sugestões de presente">Sugestão de presente</a>
+
+    <button id="voltar" class="voltar" type="button" aria-label="Voltar à capa">×</button>
+    <div id="carregando" class="carregando" aria-live="polite">Abrindo convite…</div>
+  </main>
+
+  <script>
+    const video = document.getElementById('video');
+    const capa = document.getElementById('capa');
+    const abrir = document.getElementById('abrir');
+    const voltar = document.getElementById('voltar');
+    const carregando = document.getElementById('carregando');
+    const atalhos = document.querySelectorAll('.atalho');
+
+    function exibirCapa() {
+      video.pause();
+      video.currentTime = 0;
+      video.style.display = 'none';
+      capa.style.display = 'block';
+      abrir.style.display = 'block';
+      atalhos.forEach((item) => item.style.display = 'block');
+      voltar.style.display = 'none';
+      carregando.style.display = 'none';
+    }
+
+    async function reproduzirConvite() {
+      carregando.style.display = 'grid';
+      capa.style.display = 'none';
+      abrir.style.display = 'none';
+      atalhos.forEach((item) => item.style.display = 'none');
+      video.style.display = 'block';
+      voltar.style.display = 'block';
+      video.currentTime = 0;
+      video.muted = false;
+
+      try {
+        await video.play();
+      } catch (erro) {
+        video.muted = true;
+        try { await video.play(); } catch (_) { exibirCapa(); }
+      } finally {
+        carregando.style.display = 'none';
+      }
+    }
+
+    abrir.addEventListener('click', reproduzirConvite);
+    voltar.addEventListener('click', exibirCapa);
+    video.addEventListener('ended', exibirCapa);
+    video.addEventListener('error', () => {
+      carregando.textContent = 'Não foi possível abrir o vídeo.';
+      carregando.style.display = 'grid';
+      setTimeout(exibirCapa, 2200);
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && !video.paused) video.pause();
+    });
+  </script>
+</body>
+</html>

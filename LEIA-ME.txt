@@ -1,0 +1,13 @@
+CONVITE DO NOAH — COMO PUBLICAR
+
+1. Extraia este ZIP.
+2. Abra a pasta extraída e dê dois cliques em index.html para testar.
+3. Para publicar, acesse app.netlify.com/drop no navegador.
+4. Arraste a pasta convite-noah-site inteira para a área da página.
+5. Espere o envio terminar e copie o endereço gerado.
+6. Abra esse endereço no celular e teste os três botões antes de enviar à cliente.
+
+IMPORTANTE:
+- Não mova, renomeie ou apague os arquivos index.html, convite-noah.mp4 e capa-convite.png.
+- O vídeo só começa depois de tocar na parte superior da capa, pois celulares bloqueiam reprodução automática com som.
+- Os links abrem em outra aba ou aplicativo. Ao voltar ao navegador, o convite permanece aberto.
